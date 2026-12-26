@@ -1,0 +1,116 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repository.
+
+## What this is
+
+**Physics through Rust** is a growing course of small Rust physics labs, each
+paired with a standalone interactive browser report.
+
+The repository currently contains:
+
+- `reports/index.html` — the separate course table of contents.
+- `reports/lab01_spring_cart.html` — the Lab 1 report.
+
+Keep the project small: one Cargo package, plain Rust, no external crates
+unless there is a clear reason.
+
+## Commands
+
+Run from the repository root:
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo run
+```
+
+`cargo run` regenerates both HTML pages. After changing the model, generated
+data, or UI, verify the pages in a browser at desktop and narrow viewport
+widths.
+
+## Code layout
+
+- `src/model.rs` — the single Lab 1 physics model, exact solution, editable
+  parameter block at the top, and model tests.
+- `src/report.rs` — the Lab 1 standalone report: HTML/CSS, static reference
+  plots, interactive spring-cart studio, JavaScript, and Rust-generated
+  embedded trajectory data.
+- `src/course.rs` — the separate course table of contents page and the
+  `COURSE_LABS` list.
+- `src/main.rs` — writes the lab report and its sibling `index.html`.
+- `src/lib.rs` — module exports.
+
+## Invariants
+
+### Physics and data
+
+- Use `f64` and SI units. The model is a 1D cart on a frictionless track with
+  an ideal spring: `dx/dt = v`, `dv/dt = -(k/m)x`.
+- Evaluate the exact solution, not numerical integration:
+  `x(t) = x0 cos(ωt) + (v0/ω) sin(ωt)`,
+  `v(t) = v0 cos(ωt) - ωx0 sin(ωt)`, `a(t) = -(k/m)x(t)`, with `ω = sqrt(k/m)`.
+- Lab 1 defaults: `m = 1 kg`, `k = 4 N/m`, `x0 = 0 m`, `v0 = +1, -1, 0 m/s`,
+  sampled from `0` to `8 s` every `0.01 s` (801 samples). Compute each sample
+  time from its index, never by repeatedly adding the interval.
+- Rust generates all trajectory data. The interactive studio uses exact
+  cosine/sine arrays precomputed by Rust for each `(mass, spring)` pair; the
+  browser only combines those Rust-generated samples with the selected `x0`
+  and `v0` and animates them.
+- Reports must be fully self-contained when opened from disk: inline CSS and
+  JavaScript, inline SVG plots, no network requests, no external fonts or
+  scripts.
+- Do not hand-edit files under `reports/`. They are generated artifacts;
+  change the Rust source and run `cargo run`.
+
+### Interactive lab behavior
+
+These behaviors were explicitly requested and must not regress:
+
+- The lab opens **paused** at `t = 0`.
+- The simulation starts moving **only when the user presses Play**. Never
+  autoplay on page load or after a parameter change.
+- Changing any slider, clicking a preset, clicking **Lab defaults**, or
+  clicking **Restart** resets to `t = 0` and stays paused.
+- **Step** advances exactly one tick (one sample = `0.01 s`) and pauses if the
+  simulation was playing. Scrub pauses and jumps to the chosen time.
+- The timeline shows the current tick out of 800.
+- At `t = 8.00 s`, **Step** is disabled. Pressing **Play** from the end starts
+  again from `t = 0`.
+- The animation loops only while Play is active.
+
+### Pages and navigation
+
+- The course table of contents is a **separate page**, `reports/index.html`.
+  Never put a table of contents on a lab page.
+- A lab page may have a small **← Course contents** back link to `index.html`.
+- The contents page lists only labs that actually exist. Do not add fixed
+  slots, placeholder cards, or artificial limits; append to `COURSE_LABS` in
+  `src/course.rs` as each lab is published.
+- Each published lab card links to its standalone HTML report by relative
+  filename in the same `reports/` directory.
+- Keep the prediction question above the three fixed reference plots on the
+  Lab 1 page.
+
+## Tests and verification
+
+- Model checks in `src/model.rs` cover starting values, moving-run reflection
+  symmetry, exact rest in the equilibrium run, energy within tolerance of
+  `0.5 J` at every sample, index-based sampling, and shared turnaround time.
+- `src/course.rs` checks that the contents page lists only published labs and
+  contains no placeholder text.
+- When changing studio JavaScript or markup, manually verify: no autoplay,
+  Play/Pause, parameter changes reset paused, Restart stays paused, Step is
+  exact and pauses, end-of-window behavior, timeline scrubbing, presets, and
+  the mobile layout. Keep `AGENTS.md` and `README.md` in sync if behavior
+  changes.
+
+## Working style
+
+- Inspect the relevant code first and keep changes scoped.
+- Prefer small, targeted edits over rewrites.
+- Do not add unrequested UI or reintroduce removed ideas (autoplay, embedded
+  table of contents, placeholder slots).
+- If a request is ambiguous about behavior, clarify before changing physics
+  or page structure.

@@ -1,0 +1,14 @@
+[package]
+name = "physics-lab-01-spring-cart"
+version = "0.1.0"
+edition = "2021"
+description = "Lab 1 of Physics through Rust: exact motion of a 1D ideal spring cart"
+publish = false
+
+[lib]
+name = "spring_cart_lab"
+path = "src/lib.rs"
+
+[[bin]]
+name = "spring-cart-report"
+path = "src/main.rs"
