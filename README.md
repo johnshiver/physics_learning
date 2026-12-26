@@ -31,6 +31,13 @@ Open `reports/index.html` first in a browser; no server or network is needed.
 To write the report somewhere else: `cargo run -- path/to/report.html`
 (`index.html` is written alongside it).
 
+## Reviewing a page
+
+Both generated pages have a built-in review layer. Click **Annotate** at the
+bottom-right, click any element on the page, and type a note. Notes are saved
+per page in this browser. Use **Copy notes** to copy a Markdown summary for
+review, or **Download .md** to save it. Nothing is uploaded anywhere.
+
 ## Where to look
 
 - **Edit the physics:** the `LAB 1 PARAMETERS` block at the top of `src/model.rs`
@@ -40,4 +47,5 @@ To write the report somewhere else: `cargo run -- path/to/report.html`
   `COURSE_LABS` as each lab is published; there is no fixed limit and the page
   lists only real labs.
 - **Interactive Lab 1 stage, plots, and layout:** `src/report.rs`.
+- **Review / annotation overlay shared by both pages:** `src/review.rs`.
 - **Page writer:** `src/main.rs`.

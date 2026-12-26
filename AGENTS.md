@@ -39,6 +39,8 @@ widths.
   embedded trajectory data.
 - `src/course.rs` — the separate course table of contents page and the
   `COURSE_LABS` list.
+- `src/review.rs` — shared inline review/annotation overlay included in every
+  generated page.
 - `src/main.rs` — writes the lab report and its sibling `index.html`.
 - `src/lib.rs` — module exports.
 
@@ -92,6 +94,25 @@ These behaviors were explicitly requested and must not regress:
   filename in the same `reports/` directory.
 - Keep the prediction question above the three fixed reference plots on the
   Lab 1 page.
+- The Lab 1 page has no separate "Exact reference / closed-form baseline for
+  Lab 2" section. Do not add that block back unless explicitly requested; the
+  physics documentation belongs in code comments, `AGENTS.md`, and `README.md`.
+
+### Review annotations
+
+- Both generated pages include the shared overlay from `src/review.rs`:
+  a floating **Annotate** button opens a drawer, clicking any page element
+  selects it, and reviewers can attach or edit a note for it.
+- Annotation notes are stored per page in browser `localStorage` using the
+  page filename key. They are never uploaded or required by page behavior.
+- **Copy notes** / **Download .md** export Markdown keyed by a stable CSS
+  selector and element label so notes can be pasted into a review conversation.
+- Annotation UI roots use IDs/classes prefixed with `annotate-`; keep all
+  overlay markup, selectors, and events inside `#annotate-root` /
+  `.annotate-ui` so page selectors and interactions stay unaffected when the
+  drawer is closed.
+- Review mode must stay self-contained and work from `file://` with no network
+  requests.
 
 ## Tests and verification
 
@@ -105,6 +126,11 @@ These behaviors were explicitly requested and must not regress:
   exact and pauses, end-of-window behavior, timeline scrubbing, presets, and
   the mobile layout. Keep `AGENTS.md` and `README.md` in sync if behavior
   changes.
+- When changing the review overlay or page structure, verify annotating an
+  element, saving/editing/deleting notes, persistence after reload, pins,
+  **Copy notes** / Markdown output, and that normal page controls still work
+  after closing the drawer. Confirm both `index.html` and the lab page include
+  the review layer.
 
 ## Working style
 

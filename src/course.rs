@@ -25,7 +25,7 @@ pub const COURSE_LABS: &[CourseLab] = &[CourseLab {
     number: "01",
     title: "Spring cart",
     href: "lab01_spring_cart.html",
-    description: "An ideal spring, a frictionless track, and three starting velocities. Move the cart yourself, step through the motion tick by tick, and check it against the exact reference solution.",
+    description: "An ideal spring, a frictionless track, and three starting velocities. Move the cart yourself, step through the motion tick by tick, and compare it with the exact solution.",
     topics: &["Exact solution", "Interactive cart", "Energy checks"],
 }];
 
@@ -79,6 +79,7 @@ pub fn render_course_index() -> String {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313272d'/%3E%3Cpath d='M10 32h10l5-12 7 24 7-24 7 24 5-12h7' fill='none' stroke='%23f1c58a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Table of contents · Physics through Rust</title>
 {style}
+{review_style}
 </head>
 <body>
 <header class="hero">
@@ -122,10 +123,17 @@ pub fn render_course_index() -> String {
     <span>One standalone report per lab · rebuilt by <code>cargo run</code></span>
   </div>
 </footer>
+{review_markup}
+<script>
+{review_script}
+</script>
 </body>
 </html>
 "#,
         style = STYLE,
+        review_style = crate::review::STYLE,
+        review_markup = crate::review::MARKUP,
+        review_script = crate::review::SCRIPT,
         hero_available = hero_available,
         available_text = available_text,
         cards = cards,
@@ -551,7 +559,8 @@ mod tests {
             assert!(html.contains(lab.href));
         }
         assert!(!html.contains("To be added"));
-        assert!(!html.contains("placeholder"));
+        assert!(!html.contains("is-placeholder"));
+        assert!(!html.contains("reserved for a future lab"));
         assert!(!html.contains("slots"));
         assert!(html.contains("More labs will appear here as the course grows."));
     }
