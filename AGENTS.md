@@ -97,6 +97,16 @@ These behaviors were explicitly requested and must not regress:
 - The Lab 1 page has no separate "Exact reference / closed-form baseline for
   Lab 2" section. Do not add that block back unless explicitly requested; the
   physics documentation belongs in code comments, `AGENTS.md`, and `README.md`.
+- The Lab 1 studio's angular-frequency summary links to `#lesson-omega`; keep
+  that short explanation/link and the fuller lesson section (`LESSON_HTML` in
+  `src/report.rs`) in sync.
+- Lesson content is worked-example content for the default setup and must stay
+  visibly labeled as such (default banner, table captions, frame header).
+  Derivations and experiment answers stay in `<details>` disclosures; main
+  explanations stay visible. `report::tests` checks the lesson numbers, the
+  2.04 s frame, presets, and that the removed reference block is absent.
+- End the Lab 1 lesson with the short Lab 2 bridge; keep the existing
+  references to 801 samples, 0–8 s inclusive, and 0.01 s spacing accurate.
 
 ### Review annotations
 

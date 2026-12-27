@@ -10,6 +10,11 @@ time, and watch the exact motion. The lab opens paused at `t = 0`; changing
 any control (or pressing **Restart**) resets the cart to `t = 0` and waits for
 **Play**. The three fixed reference runs and their plots are included below it.
 
+A worked-example lesson on the same page explains angular frequency and the
+3.142 s period, the restoring force and `ω = √(k/m)` derivation, how to read a
+paused frame at `t = 2.04 s`, the energy split, and three experiments. The
+calculus derivation and experiment answers are expandable.
+
 ## Run
 
 From this directory:
